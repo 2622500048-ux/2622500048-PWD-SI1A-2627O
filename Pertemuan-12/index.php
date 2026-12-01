@@ -52,6 +52,22 @@ $prodi = is_string($_POST["prodi"] ?? null)
 $pesan = is_string($_POST["pesan"] ?? null) 
   ? trim($_POST["pesan"]) 
   : ""; 
+
+  // Mengambil data checkbox. 
+$minatInput = $_POST["minat"] ?? []; 
+$minatValid = []; 
+if (is_array($minatInput)) { 
+foreach ($minatInput as $pilihan) { 
+if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) { 
+// Menggabungkan pilihan minat menjadi satu teks. 
+$minat = implode(", ", $minatValid); 
+} 
+} 
+} 
+// Validasi topik yang diminati. 
+if (count($minatValid) === 0) { 
+$errors[] = "Pilih minimal satu topik yang diminati."; 
+} 
  
   if (strlen($nama) < 3 || strlen($nama) > 50) { 
     $errors[] = "Nama harus diisi 3 sampai 50 karakter."; 
@@ -105,7 +121,6 @@ $pesan = is_string($_POST["pesan"] ?? null)
   if ($pesan === "" || strlen($pesan) > 300) { 
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter."; 
   }
-  
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 
 $nim = "2622500048"; 
@@ -160,7 +175,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $_SESSION['tanggal'] = $tanggal; 
   $_SESSION['jenis_pesan'] = $jenisPesan; 
   $_SESSION['prodi'] = $prodi; 
-  $_SESSION['minat'] = $minat; 
+  $_SESSION['minat'] = $minatValid; 
   $_SESSION['pesan'] = $pesan; 
  
   header('Location: index.php'); 
