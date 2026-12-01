@@ -1,1 +1,1 @@
-# Pertemuan-12
+Memindahkan artefak Pertemuan 11 ke Pertemuan 12
