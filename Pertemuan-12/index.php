@@ -18,49 +18,43 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris; 
 } 
 
-// P7: penggunaan POST 
-$nama = trim((string) ($_POST['nama'] ?? '')); 
-$email = trim((string) ($_POST['email'] ?? '')); 
-$semesterForm = trim((string) ($_POST['semester'] ?? '')); 
-$jenisPesan = trim((string) ($_POST['jenis_pesan'] ?? '')); 
-$prodi = trim((string) ($_POST['prodi'] ?? '')); 
-$pesan = trim((string) ($_POST['pesan'] ?? '')); 
-$tanggal = trim((string) ($_POST['tanggal'] ?? '')); 
-$minat = $_POST['minat'] ?? []; 
- 
-$pesanKesalahan = ''; 
+// P12: Mengambil dan memvalidasi data formulir. 
+$errors = []; 
+if ($_SERVER["REQUEST_METHOD"] === "POST") { 
+// Pemrosesan data formulir dilakukan di dalam blok ini. 
+} 
  
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
   if (trim($nama ?? '') === '') { 
-    $pesanKesalahan .= 'Nama lengkap wajib diisi. '; 
+    $errors[] = 'Nama lengkap wajib diisi. '; 
   } 
  
   if (trim($email) === '') { 
-    $pesanKesalahan .= 'Email wajib diisi. '; 
+    $errors[] = 'Email wajib diisi. '; 
   } 
  
   if (trim($semesterForm) === '') { 
-    $pesanKesalahan .= 'Semester wajib diisi. '; 
+    $errors[] = 'Semester wajib diisi. '; 
   } 
  
   if (trim($tanggal) === '') { 
-    $pesanKesalahan .= 'Tanggal kunjungan wajib diisi. '; 
+    $errors[] = 'Tanggal kunjungan wajib diisi. '; 
   } 
  
   if ($jenisPesan === '') { 
-    $pesanKesalahan .= 'Jenis pesan wajib dipilih. '; 
+    $errors[] = 'Jenis pesan wajib dipilih. '; 
   } 
  
   if ($prodi === '') { 
-    $pesanKesalahan .= 'Program studi wajib dipilih. '; 
+    $errors[] = 'Program studi wajib dipilih. '; 
   } 
  
   if (trim($pesan) === '') { 
-    $pesanKesalahan .= 'Pesan wajib diisi. '; 
+    $errors[] = 'Pesan wajib diisi. '; 
   } 
  
   if (empty($minat)) { 
-    $pesanKesalahan .= 'Minat wajib dipilih minimal satu. '; 
+    $errors[] = 'Minat wajib dipilih minimal satu. '; 
   } 
  
   if (trim($semesterForm) !== '') { 
@@ -74,32 +68,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $semesterValid < 1 || 
       $semesterValid > 14 
     ) { 
-      $pesanKesalahan .= 'Semester harus berupa bilangan bulat antara 1 dan 14. '; 
+      $errors[] = 'Semester harus berupa bilangan bulat antara 1 dan 14. '; 
     } 
   } 
  
   if (trim($email) !== '') { 
     if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) { 
-      $pesanKesalahan .= 'Format email tidak valid. '; 
+      $errors[] = 'Format email tidak valid. '; 
     } 
   } 
  
   if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) { 
-    $pesanKesalahan .= 'Jenis pesan tidak valid. '; 
+    $errors[] = 'Jenis pesan tidak valid. '; 
   } 
  
   if (!in_array($prodi, ['SI', 'TI'], true)) { 
-    $pesanKesalahan .= 'Program studi tidak valid. '; 
+    $errors[] = 'Program studi tidak valid. '; 
   } 
  
   $minatDiizinkan = ['HTML', 'CSS']; 
  
   if (!is_array($minat)) { 
-    $pesanKesalahan .= 'Format pilihan topik tidak valid. '; 
+    $errors[] = 'Format pilihan topik tidak valid. '; 
   } else { 
     foreach ($minat as $topik) { 
       if (!in_array($topik, $minatDiizinkan, true)) { 
-        $pesanKesalahan .= 'Pilihan topik tidak valid. '; 
+        $errors[] = 'Pilihan topik tidak valid. '; 
         break; 
       } 
     } 
@@ -152,7 +146,7 @@ switch ($programStudi) {
  
 // P7 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
-  $_SESSION['pesanKesalahan'] = $pesanKesalahan; 
+  $_SESSION['errors'] = $errors; 
  
   $_SESSION['nama'] = $nama; 
   $_SESSION['email'] = $email; 
@@ -167,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   exit; 
 } 
  
-$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? ''; 
+$errors = $_SESSION['errors'] ?? []; 
 $nama = $_SESSION['nama'] ?? ''; 
 $email = $_SESSION['email'] ?? ''; 
 $semesterForm = $_SESSION['semester'] ?? ''; 
@@ -280,14 +274,20 @@ $pesan = $_SESSION['pesan'] ?? '';
        <section id="contact"> 
       <h2>Kontak</h2> 
  
-      <?php if ($pesanKesalahan !== ''): ?> 
+      <?php if (!empty($errors)): ?> 
         <p class="form-feedback-error"> 
-          <?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8') ?> 
+          <ul> 
+            <?php foreach ($errors as $error): ?> 
+              <li> 
+                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?> 
+              </li> 
+            <?php endforeach; ?> 
+          </ul> 
         </p> 
  
         <?php 
         unset( 
-          $_SESSION['pesanKesalahan'] 
+          $_SESSION['errors'] 
         ); 
         ?> 
       <?php endif; ?> 
