@@ -6,3 +6,4 @@ Menambahkan pemeriksaan metode POST pada P12
 Mengambil dan menormalisasi data formulir
 Menerapkan validasi sisi peladen
 Mengolah dan memvalidasi pilihan checkbox
+Menguji validasi dan normalisasi data formulir 
