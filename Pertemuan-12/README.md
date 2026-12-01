@@ -1,3 +1,4 @@
 Memindahkan artefak Pertemuan 11 ke Pertemuan 12
 Memeriksa struktur direktori Pertemuan 12 dengan lokasi direktori proyek http://localhost/2622500048%20-%20PWD%20-%20SI1A%20-%202627O/2622500048-PWD-SI1A-2627O/Pertemuan-12/
 Memeriksa ketersediaan Basis Data dan Kontak
+Mengaktifkan session pada halaman utama
