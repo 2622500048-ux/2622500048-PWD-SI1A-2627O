@@ -24,38 +24,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // Pemrosesan data formulir dilakukan di dalam blok ini. 
 } 
  
-if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
-  if (trim($nama ?? '') === '') { 
-    $errors[] = 'Nama lengkap wajib diisi. '; 
-  } 
+// Mengambil data teks dari formulir. 
+$nama = is_string($_POST["nama"] ?? null) 
+  ? trim($_POST["nama"]) 
+  : ""; 
  
-  if (trim($email) === '') { 
-    $errors[] = 'Email wajib diisi. '; 
-  } 
+$email = is_string($_POST["email"] ?? null) 
+  ? trim($_POST["email"]) 
+  : ""; 
  
-  if (trim($semesterForm) === '') { 
-    $errors[] = 'Semester wajib diisi. '; 
-  } 
+$semesterForm = is_string($_POST["semester"] ?? null) 
+  ? trim($_POST["semester"]) 
+  : ""; 
  
-  if (trim($tanggal) === '') { 
-    $errors[] = 'Tanggal kunjungan wajib diisi. '; 
-  } 
+$tanggal = is_string($_POST["tanggal"] ?? null) 
+  ? trim($_POST["tanggal"]) 
+  : ""; 
  
-  if ($jenisPesan === '') { 
-    $errors[] = 'Jenis pesan wajib dipilih. '; 
-  } 
+$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) 
+  ? trim($_POST["jenis_pesan"]) 
+  : ""; 
  
-  if ($prodi === '') { 
-    $errors[] = 'Program studi wajib dipilih. '; 
-  } 
+$prodi = is_string($_POST["prodi"] ?? null) 
+  ? trim($_POST["prodi"]) 
+  : ""; 
  
-  if (trim($pesan) === '') { 
-    $errors[] = 'Pesan wajib diisi. '; 
-  } 
- 
-  if (empty($minat)) { 
-    $errors[] = 'Minat wajib dipilih minimal satu. '; 
-  } 
+$pesan = is_string($_POST["pesan"] ?? null) 
+  ? trim($_POST["pesan"]) 
+  : ""; 
  
   if (trim($semesterForm) !== '') { 
     $semesterValid = filter_var( 
@@ -98,7 +94,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       } 
     } 
   } 
-} 
 
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 

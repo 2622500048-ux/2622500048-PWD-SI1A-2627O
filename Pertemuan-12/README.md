@@ -3,3 +3,4 @@ Memeriksa struktur direktori Pertemuan 12 dengan lokasi direktori proyek http://
 Memeriksa ketersediaan Basis Data dan Kontak
 Mengaktifkan session pada halaman utama
 Menambahkan pemeriksaan metode POST pada P12
+Mengambil dan menormalisasi data formulir
