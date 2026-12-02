@@ -12,3 +12,4 @@ Menyiapkan statement INSERT menggunakan mysqli_prepare
 Mengikat parameter menggunakan mysqli_stmt_bind_param()
 Menjalankan kueri menggunakan mysqli_stmt_execute()
 Menutup statement
+Menguji Penyimpanan Data dan Penanganan kegagalan INSERT 
