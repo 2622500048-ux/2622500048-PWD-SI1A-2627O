@@ -8,3 +8,4 @@ Menerapkan validasi sisi peladen
 Mengolah dan memvalidasi pilihan checkbox
 Menguji validasi dan normalisasi data formulir 
 Menentukan kueri INSERT pada Tabel Kontak
+Menyiapkan statement INSERT menggunakan mysqli_prepare
