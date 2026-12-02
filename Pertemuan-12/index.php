@@ -166,6 +166,7 @@ $_SESSION["form_errors"] = [
 $_SESSION["old_input"] = $oldInput; 
 unset($_SESSION["status_validasi"]); 
 } 
+mysqli_stmt_close($stmt); 
 
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 
