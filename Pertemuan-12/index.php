@@ -121,6 +121,12 @@ $errors[] = "Pilih minimal satu topik yang diminati.";
   if ($pesan === "" || strlen($pesan) > 300) { 
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter."; 
   }
+
+  // Menyiapkan kueri INSERT. 
+$sqlInsert = "INSERT INTO tbl_kontak_nim 
+              (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)"; 
+
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 
 $nim = "2622500048"; 

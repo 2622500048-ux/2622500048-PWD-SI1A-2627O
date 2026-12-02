@@ -7,3 +7,4 @@ Mengambil dan menormalisasi data formulir
 Menerapkan validasi sisi peladen
 Mengolah dan memvalidasi pilihan checkbox
 Menguji validasi dan normalisasi data formulir 
+Menentukan kueri INSERT pada Tabel Kontak
