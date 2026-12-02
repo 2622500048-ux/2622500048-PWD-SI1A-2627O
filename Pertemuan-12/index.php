@@ -134,10 +134,24 @@ if ($stmt) {
   $_SESSION["form_errors"] = [ 
     "Kueri penyimpanan data gagal disiapkan." 
   ]; 
-  
+
   $_SESSION["old_input"] = $oldInput; 
   unset($_SESSION["status_validasi"]); 
 }
+
+// Mengikat nilai ke parameter kueri. 
+mysqli_stmt_bind_param( 
+  $stmt, 
+  "ssisssss", 
+  $nama, 
+  $email, 
+  $semesterValid, 
+  $tanggal, 
+  $jenisPesan, 
+  $minat, 
+  $prodi, 
+  $pesan 
+); 
 
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 

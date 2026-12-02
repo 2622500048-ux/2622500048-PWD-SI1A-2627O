@@ -9,3 +9,4 @@ Mengolah dan memvalidasi pilihan checkbox
 Menguji validasi dan normalisasi data formulir 
 Menentukan kueri INSERT pada Tabel Kontak
 Menyiapkan statement INSERT menggunakan mysqli_prepare
+Mengikat parameter menggunakan mysqli_stmt_bind_param()
