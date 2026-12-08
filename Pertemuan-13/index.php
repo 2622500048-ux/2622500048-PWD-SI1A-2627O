@@ -439,8 +439,10 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         </p> 
       <?php endif; ?> 
  
-      <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" 
-method="post" novalidate> 
+     <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" 
+  <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
+  action="index.php" method="post" novalidate 
+  <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
         <p class="form-feedback" data-form-feedback aria-live="polite"></p> 
  
         <div class="form-group"> 
@@ -471,16 +473,19 @@ required
             value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" /> 
         </div> 
  
-        <div class="form-group"> 
-          <p>Jenis Pesan</p> 
-          <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required 
-            <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" 
-required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea> 
-          <label for="pertanyaan">Pertanyaan</label> 
-          <input type="radio" id="saran" name="jenis_pesan" value="saran" 
-            <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> /> 
-          <label for="saran">Saran</label> 
-        </div> 
+ <div class="form-group">
+    <p>Jenis Pesan</p>
+
+    <input type="radio" id="pertanyaan"
+        name="jenis_pesan" value="pertanyaan"
+        <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> />
+    <label for="pertanyaan">Pertanyaan</label>
+
+    <input type="radio" id="saran"
+        name="jenis_pesan" value="saran"
+        <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
+    <label for="saran">Saran</label>
+</div>
  
         <div class="form-group"> 
           <p>Topik yang Diminati</p> 
@@ -492,30 +497,31 @@ required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
           <label for="minat-css">CSS</label> 
         </div> 
  
-        <div class="form-group"> 
-          <label for="prodi">Program Studi</label><br /> 
-          <select class="input-form" id="prodi" name="prodi" required> 
-            <option value="">-- Pilih Program Studi --</option> 
-            <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem 
-Informasi</option> 
-            <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik 
-Informatika</option> 
-          </select> 
-        </div> 
+        <div class="form-group">
+    <label for="prodi">Program Studi</label>
+    <select class="input-form" id="prodi" name="prodi" required>
+        <option value="">-- Pilih Program Studi --</option>
+        <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+        <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
+    </select>
+</div>
  
-        <div class="form-group"> 
-          <label for="pesan">Pesan</label><br /> 
-          <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan 
-Anda" required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea> 
-        </div> 
+       <div class="form-group">
+    <label for="pesan">Pesan</label>
+    <textarea class="input-form" id="pesan"
+        name="pesan" maxlength="300"
+        placeholder="Tulis pesan Anda"
+        required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
+</div>
 
-              <button type="submit">Kirim</button>
-              <button type="reset">Batal</button>
-              <p id="formFeedback"></p>
-            </form>
-
-            <?php if (isset($_GET["id"])): ?> 
-  <p><?= bersihkan($pesanEdit); ?></p> 
+              <?php if ($modeEdit): ?> 
+              <p> 
+Formulir edit sedang dalam tahap penyajian data. 
+Penyimpanan perubahan akan diterapkan pada P14. 
+</p> 
+<?php else: ?> 
+<button type="submit">Kirim</button> 
+<button type="reset">Batal</button> 
 <?php endif; ?> 
 
             <article id="hasilKontak" class="submission-result" aria-live="polite"> 
