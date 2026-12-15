@@ -178,3 +178,14 @@ pada tahap berikutnya.
 - Posisi pemeriksaan: Sebelum pemrosesan data formulir. 
 
 **Status:** [Selesai] 
+
+## E.2 Pemeriksaan Aksi Formulir 
+ - Berkas: `index.php` 
+ - Variabel aksi: `$aksiForm` 
+ - Nilai yang diizinkan: `tambah` dan `update` 
+ - Pemeriksaan menggunakan: `in_array()` 
+ - Penanganan aksi tidak valid: Session, redirect, dan `exit`. 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** ["Tidak ada".] 
