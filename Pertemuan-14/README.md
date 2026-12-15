@@ -45,3 +45,36 @@ Operasi CREATE dan READ dari P13 tetap dipertahankan. Operasi DELETE tidak terma
 **Status pemeriksaan:** [Berhasil] 
  
 **Catatan kendala:** ["Tidak ada".]
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan 
+ 
+**Lokasi direktori proyek:** 
+ 
+`C:\laragon\www\2622500048-PWD-SI1A-26270\2622500048-PWD-SI1A-26270` 
+ 
+**Hasil pemeriksaan struktur direktori:** 
+ - `index.php`: [Tersedia] 
+ - `fungsi.php`: [Tersedia] 
+ - `koneksi.php`: [Tersedia] 
+ - `script.js`: [Tersedia] 
+ - `style.css`: [Tersedia] 
+ - `README.md`: [Tersedia] 
+ - `database p13.sql`: [Tersedia] 
+ - Direktori `img/` dan berkas `foto-profil.jpg`: [Tersedia] 
+ 
+**Hasil pemeriksaan layanan:** 
+ - Apache: [Berjalan] 
+ - MySQL: [Berjalan] 
+ 
+**Alamat aplikasi P14:** 
+ 
+`://localhost/2622500048%20-%20PWD%20-%20SI1A%20-%202627O/2622500048-PWD-SI1A-2627O/Pertemuan-14/` 
+ 
+**Hasil pengujian aplikasi:** 
+ - Halaman utama: [Dapat diakses] 
+ - Tampilan profil dan navigasi: [Sesuai] 
+ - Penyajian data kontak: [Data berhasil ditampilkan] 
+
+**Status pemeriksaan:** [Berhasil] 
+ 
+**Catatan kendala:** [Tidak ada".] 
