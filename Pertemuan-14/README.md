@@ -298,4 +298,13 @@ pesan, minat, program studi, dan pesan.
  - Kondisi record: `WHERE id = ?` 
  - Penggabungan pilihan minat: `implode(", ", $minatValid)` 
  **Hasil pemeriksaan aktual:** [Sudah sesuai.] 
- **Status:** [Selesai] 
+ **Status:** [Selesai]
+ 
+ ## G.3 Persiapan Kueri UPDATE 
+ - Fungsi: `mysqli_prepare()` 
+ - Koneksi: `$koneksi` 
+ - Kueri: `$sqlUpdate` 
+ - Variabel statement: `$stmtUpdate` 
+ 
+**Hasil pemeriksaan aktual:** [Sudah Sesuai.] 
+**Status:** [Selesai] 

@@ -175,6 +175,7 @@ if (!$recordAda) {
   $sqlUpdate = "UPDATE tbl_kontak_2622500048 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = 
 ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
 } 
+$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate); 
  
     // Menyiapkan kueri INSERT. 
     $sqlInsert = "INSERT INTO tbl_kontak_2622500048 
