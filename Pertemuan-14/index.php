@@ -164,9 +164,17 @@ if ($stmtCek) {
  
   mysqli_stmt_close($stmtCek); 
 }  
+if (!$recordAda) { 
+  $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."]; 
+  $_SESSION["old_input"] = $oldInput; 
 } else { 
-// Proses CREATE tetap dipertahankan 
-}  
+  $minat = implode(", ", $minatValid); 
+} 
+} else { 
+  $minat = implode(", ", $minatValid); 
+  $sqlUpdate = "UPDATE tbl_kontak_2622500048 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = 
+?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
+} 
  
     // Menyiapkan kueri INSERT. 
     $sqlInsert = "INSERT INTO tbl_kontak_2622500048 
@@ -216,11 +224,12 @@ if ($stmtCek) {
       unset($_SESSION["status_validasi"]); 
     } 
   } 
- 
+ {
   // Mengarahkan kembali browser ke halaman GET. 
   header("Location: index.php#contact"); 
   exit; 
-} 
+}
+
  
 // P12: Mengambil pesan sementara dari session setelah redirect. 
 $errors = $_SESSION["form_errors"] ?? []; 

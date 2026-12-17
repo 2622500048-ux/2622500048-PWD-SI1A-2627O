@@ -290,3 +290,12 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:** [Sudah sesuai.] 
  **Status:** [Selesai] 
  **Catatan kendala:** ["Tidak ada".] 
+
+ ## G.2 Penyusunan Kueri UPDATE 
+ - Nama tabel: `tbl_kontak2622500048` 
+ - Variabel kueri: `$sqlUpdate` 
+ - Jumlah atribut yang diperbarui: 8 
+ - Kondisi record: `WHERE id = ?` 
+ - Penggabungan pilihan minat: `implode(", ", $minatValid)` 
+ **Hasil pemeriksaan aktual:** [Sudah sesuai.] 
+ **Status:** [Selesai] 
