@@ -200,3 +200,16 @@ pada tahap berikutnya.
  - Penanganan primary key tidak valid: Session, redirect, dan `exit`. 
  
 **Status:** [Selesai] 
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid 
+**Hasil pemeriksaan kode:** 
+ - Aksi formulir tidak valid: [Belum ditangani] 
+ - Primary key tidak valid: [Belum ditangani] 
+ - Pesan kesalahan disimpan melalui session: [Ya] 
+ - Redirect dilakukan: [Ya] 
+ - Pemrosesan dihentikan menggunakan `exit`: [Ya] 
+ - Urutan pemeriksaan: [Sesuai] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** ["Tidak ada".] 
