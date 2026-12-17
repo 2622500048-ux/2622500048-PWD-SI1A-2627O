@@ -265,3 +265,14 @@ pesan, minat, program studi, dan pesan.
 [Sudah sesuai dengan elemen larik `$oldInput`.] 
 **Status:** [Selesai] 
 **Catatan kendala:** ["Tidak ada".] 
+
+## F.5 Penanganan Kesalahan Validasi 
+- Pemeriksaan kesalahan: `count($errors) > 0` 
+- Session pesan kesalahan: `$_SESSION["form_errors"]` 
+- Session nilai masukan: `$_SESSION["old_input"]` 
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])` 
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan. 
+
+**Hasil pemeriksaan aktual:** [Sudah Sesuai.] 
+**Status:** [Selesai] 
+**Catatan kendala:** ["Tidak ada".] 

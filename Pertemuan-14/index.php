@@ -146,9 +146,11 @@ $oldInput = [
     $_SESSION["form_errors"] = $errors; 
     $_SESSION["old_input"] = $oldInput; 
     unset($_SESSION["status_validasi"]); 
-  } else { 
-    // Menggabungkan pilihan minat menjadi satu teks. 
-    $minat = implode(", ", $minatValid); 
+ } elseif ($aksiForm === "update") { 
+// Proses UPDATE dikembangkan pada bagian G. 
+} else { 
+// Proses CREATE tetap dipertahankan 
+}  
  
     // Menyiapkan kueri INSERT. 
     $sqlInsert = "INSERT INTO tbl_kontak_2622500048 
