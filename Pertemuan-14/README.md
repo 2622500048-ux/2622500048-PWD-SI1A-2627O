@@ -308,3 +308,13 @@ pesan, minat, program studi, dan pesan.
  
 **Hasil pemeriksaan aktual:** [Sudah Sesuai.] 
 **Status:** [Selesai] 
+
+## G.4 Pengikatan Parameter UPDATE 
+ - Fungsi: `mysqli_stmt_bind_param()` 
+ - Statement: `$stmtUpdate` 
+ - String tipe: `ssisssssi` 
+ - Jumlah parameter: 9 
+ - Primary key: `$idUpdate` 
+ 
+**Hasil pemeriksaan aktual:** [Sudah Sesuai.] 
+**Status:** [Selesai] 

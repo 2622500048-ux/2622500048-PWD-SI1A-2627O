@@ -176,6 +176,21 @@ if (!$recordAda) {
 ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
 } 
 $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate); 
+if ($stmtUpdate) { 
+  mysqli_stmt_bind_param( 
+    $stmtUpdate, 
+    "ssisssssi", 
+    $nama, 
+    $email, 
+    $semesterValid, 
+    $tanggal, 
+    $jenisPesan, 
+    $minat, 
+    $prodi, 
+    $pesan, 
+    $idUpdate 
+  ); 
+} 
  
     // Menyiapkan kueri INSERT. 
     $sqlInsert = "INSERT INTO tbl_kontak_2622500048 
