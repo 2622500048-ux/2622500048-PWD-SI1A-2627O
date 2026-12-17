@@ -329,3 +329,17 @@ pesan, minat, program studi, dan pesan.
  
 **Hasil pemeriksaan aktual:** [Sudah Sesuai.] 
 **Status:** [Selesai.] 
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE 
+**Hasil pemeriksaan kode:** 
+- UPDATE dilakukan pada bagian K setelah alur PRG Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani/Belum ditangani] 
+- Kueri UPDATE gagal disiapkan: [Ditangani/Belum ditangani] 
+- Eksekusi UPDATE gagal: [Ditangani/Belum ditangani] 
+- Eksekusi UPDATE berhasil: [Ditangani/Belum ditangani] 
+- Nilai masukan dipertahankan ketika gagal: [Ya/Tidak] 
+- Statement ditutup: [Ya/Tidak] 
+- Kode CREATE P13 tetap dipertahankan: [Ya/Tidak] 
+
+**Catatan hasil pemeriksaan:** [Sudah Sesuai.] 
+**Status:** [Selesai] 
+**Catatan kendala:** ["Tidak ada".] 
