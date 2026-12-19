@@ -251,7 +251,7 @@ $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]); 
     } 
   } 
-  {
+  if ($_SERVER["REQUEST_METHOD"] === "POST") {
    // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal. 
   $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0); 
  

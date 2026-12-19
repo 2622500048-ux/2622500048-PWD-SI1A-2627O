@@ -426,3 +426,34 @@ Validasi gagal: [Tersedia]
 **Catatan hasil pemeriksaan:** [Sudah Sesuai.] 
 **Status pemeriksaan:** [Sesuai] 
 **Catatan kendala:** ["Tidak ada".] 
+
+## I.4 Pengujian Pemertahanan Nilai Formulir 
+**Data record yang diuji:** 
+- ID record: [2] 
+- Nama: [Marcello baljoevien] 
+**Hasil pengujian:** 
+| Elemen formulir      
+| Hasil tampilan        
+| 
+| -------------------- 
+| --------------------- 
+| 
+| Nama                 
+| [Sesuai] | 
+| Email                
+| [Sesuai] | 
+| Semester             
+| [Sesuai] | 
+| Tanggal              
+| [Sesuai] | 
+| Radio jenis pesan    
+| [Sesuai] | 
+| Checkbox minat       
+| [Sesuai] | 
+| Select program studi | [Sesuai] | 
+| Pesan                
+| [Sesuai] | 
+
+**Catatan hasil pengujian:** [Sudah Sesuai.] 
+**Status pengujian:** [Berhasil] 
+**Catatan kendala:** ["Tidak ada".] 
