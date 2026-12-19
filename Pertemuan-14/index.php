@@ -267,12 +267,16 @@ $_SESSION["old_input"] = $oldInput;
 // P12: Mengambil pesan sementara dari session setelah redirect. 
 $errors = $_SESSION["form_errors"] ?? []; 
 $statusValidasi = $_SESSION["status_validasi"] ?? ""; 
-$oldInput = $_SESSION["old_input"] ?? []; 
+$oldInput = $_SESSION["old_input"] ?? [];
+// P14 
+$blokirForm = $_SESSION["blokir_form"] ?? false;  
  
 // Menghapus data sementara agar hanya ditampilkan satu kali. 
 unset($_SESSION["form_errors"]); 
 unset($_SESSION["status_validasi"]); 
 unset($_SESSION["old_input"]);
+// P14 
+unset($_SESSION["blokir_form"]); 
 // P13: Menentukan mode formulir dan status record. 
 $modeEdit = isset($_GET["id"]); 
 $recordDitemukan = ($dataEdit !== null); 
