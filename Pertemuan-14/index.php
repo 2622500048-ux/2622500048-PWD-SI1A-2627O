@@ -18,49 +18,59 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 } 
 
 // P13: Menerima dan memvalidasi ID record melalui GET. 
-$pesanEdit = ""; 
-$dataEdit = null; 
- 
-if (isset($_GET["id"])) { 
-  // Memastikan parameter ID berupa teks. 
-  $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : ""; 
-  // Memvalidasi ID sebagai bilangan bulat positif. 
-$idValid = filter_var( 
-  $idInput, 
-  FILTER_VALIDATE_INT, 
-  ["options" => ["min_range" => 1]] 
-); 
-if ($idValid === false) { 
-  $pesanEdit = "ID data tidak valid."; 
-} else { 
-// P13: Mengambil satu record berdasarkan ID. 
-$sqlEdit = "SELECT * FROM tbl_kontak_2622500048 WHERE id = ?";  
-$stmtEdit = mysqli_prepare($koneksi, $sqlEdit); 
-} 
-if (!$stmtEdit) { 
-  $pesanEdit = "Kueri pengambilan data gagal disiapkan."; 
-} else { 
-  // Pengikatan parameter dan eksekusi statement. 
-  mysqli_stmt_bind_param($stmtEdit, "i", $idValid); 
-} 
-if (!mysqli_stmt_execute($stmtEdit)) { 
-  $pesanEdit = "Kueri pengambilan data gagal dijalankan."; 
-} else { 
-  $hasilEdit = mysqli_stmt_get_result($stmtEdit); 
-} 
-if ($hasilEdit === false) { 
-$pesanEdit = "Hasil pengambilan data gagal dibaca."; 
-} else { 
-// Mengambil dan memeriksa record.
-$dataEdit = mysqli_fetch_assoc($hasilEdit); 
-if ($dataEdit === null) { 
-$pesanEdit = "Data dengan ID tersebut tidak ditemukan."; 
-} else { 
-$pesanEdit = "Data berhasil ditemukan."; 
-} 
-mysqli_free_result($hasilEdit);  
-} 
-mysqli_stmt_close($stmtEdit); 
+$pesanEdit = "";
+$dataEdit = null;
+$stmtEdit = null;
+$hasilEdit = null;
+
+if (isset($_GET["id"])) {
+    // Memastikan parameter ID berupa teks.
+    $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+
+    // Memvalidasi ID sebagai bilangan bulat positif.
+    $idValid = filter_var(
+        $idInput,
+        FILTER_VALIDATE_INT,
+        ["options" => ["min_range" => 1]]
+    );
+
+    if ($idValid === false) {
+        $pesanEdit = "ID data tidak valid.";
+    } else {
+        // Mengambil satu record berdasarkan ID.
+        $sqlEdit = "SELECT * FROM tbl_kontak_2622500048 WHERE id = ?";
+        $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+        if (!$stmtEdit) {
+            $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+        } else {
+            // Pengikatan parameter dan eksekusi statement.
+            mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+            if (!mysqli_stmt_execute($stmtEdit)) {
+                $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+            } else {
+                $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+                if ($hasilEdit === false) {
+                    $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+                } else {
+                    // Mengambil dan memeriksa record.
+                    $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+                    if ($dataEdit === null) {
+                        $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+                    } else {
+                        $pesanEdit = "Data berhasil ditemukan.";
+                    }
+
+                    mysqli_free_result($hasilEdit);
+                }
+            }
+
+            mysqli_stmt_close($stmtEdit);
+        }
+    }
 } 
  
 // P12: Mengambil dan memvalidasi data formulir. 
@@ -474,6 +484,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         </p> 
       <?php endif; ?> 
  
+      <?php if (!$blokirForm): ?> 
    <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" 
   <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
   action="index.php" method="post" novalidate> 
@@ -562,6 +573,8 @@ required
 <button type="reset">Batal</button> 
 <?php endif; ?> 
 
+</form>
+<?php endif; ?> 
             <article id="hasilKontak" class="submission-result" aria-live="polite"> 
 <h3>Data Kontak dari Basis Data</h3> 
 <?php if (count($dataKontak) > 0): ?> 
