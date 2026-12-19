@@ -457,3 +457,17 @@ Validasi gagal: [Tersedia]
 **Catatan hasil pengujian:** [Sudah Sesuai.] 
 **Status pengujian:** [Berhasil] 
 **Catatan kendala:** ["Tidak ada".] 
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan 
+**Hasil pengujian primary key tidak valid:** 
+- ID yang diuji: [6] 
+- Pesan kesalahan: [Tidak ditampilkan] 
+- Formulir: [Tidak diblokir] 
+**Hasil pengujian record tidak ditemukan:** - 
+ID yang diuji: [3] 
+- Pesan kesalahan: [Ditampilkan] 
+- Formulir edit: [Tidak ditampilkan] 
+- Tombol Simpan Perubahan: [Tidak ditampilkan] 
+**Catatan hasil pengujian:** [Sudah Sesuai.] 
+**Status pengujian:** [Berhasil] 
+**Catatan kendala:** ["Tidak ada".] 

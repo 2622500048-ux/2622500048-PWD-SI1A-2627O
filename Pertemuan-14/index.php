@@ -83,8 +83,8 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
     $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]); 
  
     if ($idUpdate === false) { 
-      $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."]; 
-      $_SESSION["old_input"] = []; 
+      $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."]; 
+      $_SESSION["old_input"] = $oldInput; 
       $_SESSION["blokir_form"] = true; 
       header("Location: index.php#contact"); 
       exit; 
@@ -143,6 +143,8 @@ $oldInput = [
  
 if (count($errors) > 0) { 
   // Menyimpan pesan kesalahan dan input lama ke session. 
+  $_SESSION["form_errors"] = $errors; 
+  $_SESSION["old_input"] = $oldInput; 
 } elseif ($aksiForm === "update") { 
   // Proses UPDATE dikembangkan pada bagian G. 
   // Memastikan primary key valid benar-benar menunjuk record yang ada. 
