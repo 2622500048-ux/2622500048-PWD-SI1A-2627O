@@ -484,3 +484,17 @@ ID yang diuji: [3]
 - Primary key UPDATE: Tidak dikirimkan 
 **Catatan hasil pemeriksaan:** [Sudah Sesuai.] 
 **Status:** [Selesai] 
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record 
+**Hasil pemeriksaan record ditemukan:** 
+- Data awal formulir: [Ditampilkan] 
+- Tombol Simpan Perubahan: [Ditampilkan] 
+- Tautan Batal: [Ditampilkan] 
+**Hasil pemeriksaan record tidak ditemukan:** 
+- Pesan data tidak ditemukan: [Ditampilkan] 
+- Tombol pengiriman formulir: [Tidak ditampilkan] 
+**Hasil pemeriksaan mode tambah:** 
+- Tombol Kirim: [Ditampilkan] 
+- Tombol Batal: [Ditampilkan] 
+**Catatan hasil pengujian:** [Sudah Sesuai.] 
+**Status:** [Selesai] 
