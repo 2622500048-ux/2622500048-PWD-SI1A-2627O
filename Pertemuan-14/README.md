@@ -507,3 +507,20 @@ Kondisi penampilan: `if (!$blokirForm)`
 - Perintah pengujian sementara: Sudah dihapus 
 **Catatan hasil pengujian:** [Sudah Sesuai.] 
 **Status:** [Selesai] 
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ 
+ 
+**Data record yang diuji:** 
+ - ID record: [1] 
+ - Nama sebelum UPDATE: [Risva Auvira] 
+ - Nama setelah UPDATE: [Riris] 
+
+**Hasil pengujian:** 
+ - Proses UPDATE: [Berhasil] 
+ - Pesan keberhasilan: [Ditampilkan] 
+ - Data terbaru pada READ: [Ditampilkan] 
+ - Kesesuaian data hasil READ: [Sesuai] 
+
+**Catatan hasil pengujian:** [Sudah Selesai.] 
+**Status:** [Berhasil] 
+**Catatan kendala:** ["Tidak ada".] 
