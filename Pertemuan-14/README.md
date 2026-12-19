@@ -364,3 +364,12 @@ pesan, minat, program studi, dan pesan.
 **Hasil pemeriksaan aktual:** [Sudah Sesuai.] 
  **Status:** [Selesai] 
 **Catatan kendala:** ["Tidak ada".] 
+
+## H.3 Pemertahanan Konteks Edit 
+**Hasil pemeriksaan kode:** - 
+Kondisi kegagalan UPDATE: [Sesuai] 
+- Primary key disertakan pada tujuan redirect ketika gagal: [Ya] 
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact` 
+- Tujuan redirect ketika berhasil: `index.php#contact` 
+**Catatan hasil pemeriksaan:** [Sudah Sesuai.] 
+**Status:** [Selesai] 
