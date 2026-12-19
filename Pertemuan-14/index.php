@@ -185,7 +185,6 @@ if (count($errors) > 0) {
         $pesan, 
         $idUpdate 
       );
-} 
   if (mysqli_stmt_execute($stmtUpdate)) { 
 $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan."; 
 unset($_SESSION["form_errors"], $_SESSION["old_input"]); 
@@ -252,11 +251,17 @@ $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]); 
     } 
   } 
- {
-  // Mengarahkan kembali browser ke halaman GET. 
-  header("Location: index.php#contact"); 
+  {
+   // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal. 
+  $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0); 
+ 
+  $tujuan = $updateGagal 
+    ? "index.php?id=" . $idUpdate . "#contact" 
+    : "index.php#contact"; 
+ 
+  header("Location: " . $tujuan); 
   exit; 
-}
+} 
 
  
 // P12: Mengambil pesan sementara dari session setelah redirect. 

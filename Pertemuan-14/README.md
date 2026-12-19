@@ -352,3 +352,15 @@ pesan, minat, program studi, dan pesan.
 - Penyimpanan pesan sementara: Session 
 **Hasil pemeriksaan aktual:** [Sudah Paham.] 
 **Status:** [Selesai] 
+
+## H.2 Penentuan Tujuan Redirect 
+ - Variabel pemeriksaan: `$updateGagal` 
+ - Kondisi: Aksi `update` dan terdapat pesan kesalahan. 
+ - Tujuan ketika UPDATE gagal: `index.php?id={id}#contact` 
+ - Tujuan ketika UPDATE berhasil: `index.php#contact` 
+ - Fungsi redirect: `header()` 
+ - Penghentian pemrosesan: `exit` 
+ 
+**Hasil pemeriksaan aktual:** [Sudah Sesuai.] 
+ **Status:** [Selesai] 
+**Catatan kendala:** ["Tidak ada".] 
