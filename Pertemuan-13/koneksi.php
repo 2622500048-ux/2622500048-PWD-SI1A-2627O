@@ -14,4 +14,4 @@ if (!$koneksi) {
 die("Koneksi ke basis data gagal."); 
 } 
 
-require_once("koneksi.php"); 
+mysqli_set_charset($koneksi, "utf8mb4"); 
