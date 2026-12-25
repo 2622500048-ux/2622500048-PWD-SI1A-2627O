@@ -92,8 +92,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $idUpdate = null;
 
-    // P14: Memastikan aksi formulir sesuai.
-    if (!in_array($aksiForm, ["tambah", "update"], true)) {
+// P15: menamnahkan aksi hapus 
+if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) { 
 
         $_SESSION["form_errors"] = [
             "Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."

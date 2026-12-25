@@ -103,3 +103,9 @@ CRUD
  - Penanganan hasil: PRG dan flash message berbasis session. 
  - Tujuan penghapusan: Satu record pada tabel `tbl_kontak_2622500048`. 
  - Perubahan kode: Belum dilakukan pada tahap ini. - Status: Alur operasi DELETE telah dipahami. 
+
+ ### D.1 Menambahkan Aksi DELETE 
+ - Berkas: `index.php` 
+ - Lokasi: Pemeriksaan daftar aksi formulir POST. 
+ - Aksi yang diizinkan: `tambah`, `update`, dan `hapus`. 
+ - Status: Selesai. 
