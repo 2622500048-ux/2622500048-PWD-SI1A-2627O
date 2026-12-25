@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Nov 17, 2026 at 05:58 AM
+-- Generation Time: Dec 25, 2026 at 04:35 PM
 -- Server version: 8.0.30
 -- PHP Version: 7.4.33
 
@@ -44,7 +44,7 @@ CREATE TABLE `tbl_kontak_2622500048` (
 --
 
 INSERT INTO `tbl_kontak_2622500048` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
-(1, 'Risva Auvira', '2622500048@mahasiswa.atmaluhur.ac.id', 2, '2026-11-17', 'saran', 'HTML, CSS', 'SI', 'jangan takut untuk melakukan apa-apa sendiri, karna pada akhirnya kamu hanya punya dirimu sendiri');
+(1, 'Risva Auvira', 'risvaauvira@gmail.com', 1, '2026-12-25', 'saran', 'HTML, CSS', 'SI', 'frikitiw');
 
 --
 -- Indexes for dumped tables
