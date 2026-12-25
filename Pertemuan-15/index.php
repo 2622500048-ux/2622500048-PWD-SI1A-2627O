@@ -553,8 +553,8 @@ $ipk = 3.75;
 $statusAktif = true;
 $catatanTambahan = null;
 
-const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "satpamal";
+define("NAMA_MATA_KULIAH", "Pemrograman Web Dasar");
+define("PROFIL_GITHUB", "satpamel");
 
 // Bagian 2: Operator.
 $batasSemester = 8;
@@ -1069,23 +1069,21 @@ $teknologiWeb = [
 
             <h3>Data Kontak dari Basis Data</h3>
 
-            <?php if (count($dataKontak) > 0): ?>
-
-                <?php foreach ($dataKontak as $data): ?>
-
-                    <section>
-
-                        <p>
-                            <strong>ID:</strong>
-                            <?= bersihkan($data["id"]); ?>
-                        </p>
-
-                        <!-- P13: Tautan Edit -->
-                        <p>
-                            <a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">
-                                Edit
-                            </a>
-                        </p>
+<!-- Perulangan foreach untuk menampilkan data kontak. --> 
+ <?php if (count($dataKontak) > 0): ?>
+<?php foreach ($dataKontak as $data): ?> 
+  <section> 
+    <!-- P13/P15--> 
+    <div class="aksi-data"> 
+      <a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a> 
+ 
+      <form action="index.php" method="post" 
+        onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');"> 
+        <input type="hidden" name="aksi" value="hapus" /> 
+        <input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" /> 
+        <button class="btn-delete" type="submit">Delete</button> 
+      </form> 
+    </div> 
 
                         <p>
                             <strong>Nama:</strong>
