@@ -76,3 +76,22 @@ CRUD
 **Catatan hasil pemeriksaan:** [Sudah Sesuai.]  
 **Status pemeriksaan:** [Berhasil] 
  **Catatan kendala:** ["Tidak ada".] 
+
+ ## B.3 Pemeriksaan Basis Data dan Tabel Kontak 
+ - Nama basis data: `db_pwd_2622500048` 
+ - Nama tabel: `tbl_kontak_2622500048` 
+ - Atribut primary key: `id` 
+ - Tipe data `id`: `INT` - `AUTO_INCREMENT`: [Ya] 
+ - Jumlah record saat pemeriksaan: [5] 
+ - Record yang tersedia untuk pengujian: [5] 
+ 
+**Hasil pemeriksaan:** 
+ - Basis data tersedia: [Ya] 
+ - Tabel kontak tersedia: [Ya] 
+ - Struktur atribut sesuai: [Ya] 
+ - Primary key dan `AUTO_INCREMENT` sesuai: [Ya] 
+ - Record kontak tersedia: [Ya] 
+ 
+**Catatan hasil pemeriksaan:** [Sudah Sesuai.] 
+ **Status pemeriksaan:** [Berhasil] 
+ **Catatan kendala:** ["Tidak ada".] 
